@@ -1,0 +1,5 @@
+Fonts
+=====
+Silkscreen - SIL Open Font License (assets/Silkscreen-OFL.txt)
+Pixy - (c) 2DFUNS Studio, CC BY 3.0, https://be.net/2DFUNS
+Cyberwave 2000 - befonts.com (free for personal use)
