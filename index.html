@@ -42,70 +42,68 @@
     background-color: #07000f;
     background-image:
       radial-gradient(2px 2px at 40px 60px, #fff 50%, transparent 50%),
-      radial-gradient(2px 2px at 130px 22px, #ffee00 50%, transparent 50%),
-      radial-gradient(2px 2px at 214px 96px, #00ffff 50%, transparent 50%),
-      radial-gradient(2px 2px at 92px 152px, #ff00ff 50%, transparent 50%),
+      radial-gradient(2px 2px at 130px 22px, #fff 50%, transparent 50%),
+      radial-gradient(2px 2px at 214px 96px, #fff 50%, transparent 50%),
+      radial-gradient(2px 2px at 92px 152px, #fff 50%, transparent 50%),
       radial-gradient(2px 2px at 258px 188px, #fff 50%, transparent 50%),
-      radial-gradient(2px 2px at 20px 200px, #9cf 50%, transparent 50%);
+      radial-gradient(2px 2px at 20px 200px, #fff 50%, transparent 50%);
     background-size: 300px 220px;
   }
 
   /* --- XP chrome --- */
   .topbar {
     position: sticky; top: 0; z-index: 10;
-    background: var(--luna);
-    border-bottom: 1px solid #0831d9;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+    background: #050505;
+    border-bottom: 1px solid #000;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .2);
     user-select: none;
   }
   .titlebar {
     display: flex; align-items: center; gap: 6px;
     height: 30px; padding: 0 3px 0 5px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
-    color: #fff;
+    background: linear-gradient(to bottom,
+      #3d3d3d 0%, #202020 7%, #111 46%, #000 52%, #161616 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 #000;
+    color: #ececec;
   }
   .titlebar h1 {
     flex: 1; min-width: 0; margin: 0;
-    font: 700 13px/1 Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
+    font: 700 12px/1 Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
     letter-spacing: .15px;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, .55);
+    text-shadow: 0 1px 2px #000, 0 0 10px rgba(255, 255, 255, .18);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .app-icon { flex: none; width: 16px; height: 16px; image-rendering: pixelated; }
-  .winbtns { display: flex; flex: none; gap: 2px; }
-  .winbtn {
-    width: 22px; height: 21px;
-    display: grid; place-items: center;
-    border-radius: 3px;
-    background: linear-gradient(to bottom, #4f9df8, #1f63d4);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 0, 0, .18);
-  }
-  .winbtn svg { width: 10px; height: 10px; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; fill: none; }
-  .winbtn.close { background: linear-gradient(to bottom, #f2a08f, #cf3b1e); }
+  .winbtns { display: flex; flex: none; }
+  .winbtns img { display: block; height: 21px; width: auto; }
 
   .menubar {
     display: flex; align-items: stretch;
     height: 22px; padding: 0 2px;
-    background: var(--face);
-    border-top: 1px solid rgba(255, 255, 255, .9);
-    border-bottom: 1px solid var(--line);
+    background: linear-gradient(to bottom, #191919, #0a0a0a);
+    border-top: 1px solid #2e2e2e;
+    border-bottom: 1px solid #fff;
   }
   .menuitem {
     appearance: none; background: none; border: 0;
     padding: 0 9px;
-    font: inherit; color: #000; cursor: default;
+    font: inherit; color: #d8d8d8; cursor: default;
   }
-  .menuitem:hover, .menuitem[aria-expanded="true"] { background: var(--select); color: #fff; }
-  .menuitem:focus, .dropdown .row:focus { outline: 1px dotted #000; outline-offset: -3px; }
+  .menuitem:hover, .menuitem[aria-expanded="true"] {
+    background: linear-gradient(to bottom, #2f76a6, #123f60);
+    color: #fff;
+  }
+  .menuitem:focus, .dropdown .row:focus { outline: 1px dotted #fff; outline-offset: -3px; }
   .menuitem[aria-expanded="true"]:focus,
   .dropdown .row[data-focused="true"]:focus { outline-color: #fff; }
 
   .dropdown {
     position: absolute; top: 100%; left: 2px; z-index: 20;
     min-width: 210px; margin: 0; padding: 2px;
-    background: #fff;
-    border: 1px solid #919b9c;
-    box-shadow: 2px 2px 3px rgba(0, 0, 0, .3);
+    background: #0b0b0b;
+    color: #e6e6e6;
+    border: 1px solid #4a4a4a;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .12);
   }
   .dropdown[hidden] { display: none; }
   .dropdown .row {
@@ -113,9 +111,12 @@
     padding: 3px 16px 3px 22px;
     white-space: nowrap; cursor: default;
   }
-  .dropdown .row[data-focused="true"] { background: var(--select); color: #fff; }
-  .dropdown .row[data-focused="true"] .key { color: #dbe6fb; }
-  .dropdown .key { color: #6b6b6b; }
+  .dropdown .row[data-focused="true"] {
+    background: linear-gradient(to bottom, #2f76a6, #123f60);
+    color: #fff;
+  }
+  .dropdown .row[data-focused="true"] .key { color: #cfe4f2; }
+  .dropdown .key { color: #8a8a8a; }
 
   /* --- about screen: just the title --- */
   .room {
@@ -129,10 +130,23 @@
     width: fit-content;
     max-width: 100%;
     margin: 0 auto;
-    padding: 14px 20px;
+    padding: 6px 18px 8px;
     text-align: center;
-    border: 2px solid #fff;
-    font: 400 clamp(18px, 6.2vw, 46px)/1.35 "Silkscreen", "Courier New", monospace;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 0;
+    /* Vista Aero glass: highlight sweep over a black glass body */
+    background:
+      linear-gradient(to bottom,
+        rgba(255, 255, 255, .34) 0%,
+        rgba(255, 255, 255, .10) 12%,
+        rgba(255, 255, 255, .02) 22%,
+        rgba(255, 255, 255, 0) 32%),
+      linear-gradient(to bottom, #2b313a 0%, #141920 48%, #05070b 52%, #0d1117 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .85),
+      inset 0 -1px 0 rgba(0, 0, 0, .9),
+      0 5px 16px rgba(0, 0, 0, .6);
+    font: 400 clamp(18px, 6.2vw, 46px)/1.1 "Silkscreen", "Courier New", monospace;
     letter-spacing: .5px;
     color: #fff;
     text-shadow: 0 0 8px rgba(190, 160, 255, .7), 0 0 2px #000;
@@ -146,6 +160,23 @@
     image-rendering: pixelated;
     max-width: 100%;
     height: auto;
+  }
+
+  .logos {
+    display: flex; align-items: center; flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin: 18px 0 0;
+  }
+  .logos img {
+    display: block;
+    height: clamp(30px, 10.2vw, 56px);
+    width: auto;
+  }
+  /* the Kotlin mark sits a touch smaller and nudged right of Source */
+  .logos img.kotlin {
+    height: clamp(26px, 9vw, 49px);
+    margin-left: 0;
   }
 
   /* square, no fill, edge kept */
@@ -194,6 +225,15 @@
     overflow-wrap: anywhere;
   }
 
+  /* soft vignette over the scene, under the chrome */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 25%, transparent 45%, rgba(0, 0, 0, .55) 100%);
+  }
+
   /* Phones: same skin, thumb-sized hit areas */
   @media (max-width: 340px) {
     .avatar { width: 72px; height: 72px; }
@@ -201,7 +241,7 @@
   }
   @media (pointer: coarse) {
     .titlebar { height: 36px; }
-    .winbtn { width: 30px; height: 26px; border-radius: 4px; }
+    .winbtns img { height: 20px; }
     .menubar { height: 38px; }
     .menuitem { padding: 0 16px; }
     .dropdown { min-width: 220px; }
@@ -215,9 +255,7 @@
       <img class="app-icon" src="assets/icon.png" width="16" height="16" alt="">
       <h1>sudolinuxogx room &mdash; About</h1>
       <div class="winbtns" aria-hidden="true">
-        <span class="winbtn"><svg viewBox="0 0 10 10"><path d="M2 7.5h6"/></svg></span>
-        <span class="winbtn"><svg viewBox="0 0 10 10"><rect x="2.2" y="2.2" width="5.6" height="5.6"/></svg></span>
-        <span class="winbtn close"><svg viewBox="0 0 10 10"><path d="M2.4 2.4l5.2 5.2M7.6 2.4L2.4 7.6"/></svg></span>
+        <img src="assets/winbtns.png" width="102" height="21" alt="">
       </div>
     </div>
 
@@ -244,6 +282,11 @@
         <p class="aka">known as (balls)</p>
       </div>
     </section>
+
+    <div class="logos">
+      <img src="assets/source.png" width="300" height="97" alt="Source engine">
+      <img class="kotlin" src="assets/kotlin.png" width="960" height="214" alt="Kotlin">
+    </div>
   </main>
 
 <script>
