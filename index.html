@@ -34,6 +34,14 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
+
+  /* images are decoration: no long-press preview, no dragging, no selection */
+  img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+    pointer-events: none;
+  }
   html, body { margin: 0; }
   body {
     color: #000;
@@ -125,8 +133,6 @@
     font-family: var(--comic);
   }
   .wordart {
-    position: sticky;
-    top: calc(var(--bar-h) + 10px);
     width: fit-content;
     max-width: 100%;
     margin: 0 auto;
@@ -298,6 +304,31 @@
     margin: 0 auto 18px;
   }
 
+  .idk {
+    display: block;
+    width: clamp(240px, 78vw, 380px);
+    height: auto;
+    margin: 0 auto;
+  }
+
+  /* the resident at the bottom of the about screen */
+  .scene {
+    display: flex; flex-direction: column; align-items: center;
+    margin: 44px 0 0;
+  }
+  .scene .char {
+    width: clamp(92px, 26vw, 120px);
+    height: auto;
+    image-rendering: pixelated;
+    position: relative; z-index: 2;
+  }
+  .scene .pizza {
+    width: clamp(180px, 58vw, 260px);
+    height: auto;
+    margin-top: -26px;
+    position: relative; z-index: 1;
+  }
+
   /* music shelf: static sleeves with a glossy label */
   #shelf {
     display: grid;
@@ -374,6 +405,7 @@
         <div class="row" role="menuitem" tabindex="-1">About sudolinuxogx <span class="key">1.0</span></div>
       </div>
       <button class="menuitem" id="musicBtn" type="button">Music</button>
+      <button class="menuitem" id="idkBtn" type="button">idk</button>
     </nav>
   </header>
 
@@ -411,6 +443,15 @@
              alt="2 years of Kotlin experience">
       </div>
     </div>
+
+    <div class="scene">
+      <img class="char" src="assets/bones.png" width="145" height="241" alt="">
+      <img class="pizza" src="assets/pizza.png" width="360" height="410" alt="">
+    </div>
+  </main>
+
+  <main class="room" id="view-idk" hidden>
+    <img class="idk" src="assets/idk.gif" width="512" height="512" alt="">
   </main>
 
   <main class="room" id="view-music" hidden>
@@ -483,18 +524,25 @@
   // --- views ---
   const views = {
     about: document.getElementById('view-about'),
-    music: document.getElementById('view-music')
+    music: document.getElementById('view-music'),
+    idk: document.getElementById('view-idk')
   };
-  const musicBtn = document.getElementById('musicBtn');
+  const tabs = {
+    music: document.getElementById('musicBtn'),
+    idk: document.getElementById('idkBtn')
+  };
   const winTitle = document.querySelector('.titlebar h1');
+  const titles = { about: 'About', music: 'Music', idk: 'idk' };
 
   function showView(name) {
     for (const key in views) views[key].hidden = key !== name;
-    musicBtn.setAttribute('aria-current', name === 'music' ? 'page' : 'false');
-    winTitle.textContent = 'sudolinuxogx room \u2014 ' + (name === 'music' ? 'Music' : 'About');
+    for (const key in tabs) tabs[key].setAttribute('aria-current', key === name ? 'page' : 'false');
+    winTitle.textContent = 'sudolinuxogx room \u2014 ' + titles[name];
   }
 
-  musicBtn.addEventListener('click', (e) => { e.stopPropagation(); close(); showView('music'); });
+  for (const key in tabs) {
+    tabs[key].addEventListener('click', (e) => { e.stopPropagation(); close(); showView(key); });
+  }
 
   menu.addEventListener('click', (e) => {
     if (!e.target.closest('[role="menuitem"]')) return;
