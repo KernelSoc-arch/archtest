@@ -337,13 +337,15 @@
     margin: 6px 0 0;
   }
   .album { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .album img {
+  .album img,
+  .album video {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border: 1px solid rgba(255, 255, 255, .28);
+    pointer-events: none;
   }
   .album .label {
     flex: 1 1 auto;
@@ -472,6 +474,11 @@
     <figure class="album">
       <img src="assets/music/saw8592.jpg" alt="Selected Ambient Works 85-92 by Aphex Twin">
       <figcaption class="label"><strong>Selected Ambient Works 85-92</strong><span>Aphex Twin</span></figcaption>
+    </figure>
+    <figure class="album">
+      <video src="assets/music/urban-hymns.mp4" width="360" height="360" loop muted playsinline autoplay
+             aria-label="Urban Hymns by The Verve"></video>
+      <figcaption class="label"><strong>Urban Hymns</strong><span>The Verve</span></figcaption>
     </figure>
     </div>
   </main>
